@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE } from '../site';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const nav = [
+  { href: '/about/', label: 'About' },
+  { href: '/work/', label: 'Work' },
+  ...(posts.length > 0 ? [{ href: '/blog/', label: 'Blog' }] : []),
+  { href: '/resume/', label: 'Resume' },
+];
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">{SITE.name}</a>
+    <nav aria-label="Main">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--rule); }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .brand {
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
+  nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.35em; }
+</style>

@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Headshot from '../components/Headshot.astro';
+import { SITE, SKYLINE, RESUME_PDF, publicFileExists } from '../site';
+
+const hasSkyline = publicFileExists(SKYLINE);
+const hasResume = publicFileExists(RESUME_PDF);
+---
+<Base>
+  {hasSkyline && (
+    <img class="skyline" src={SKYLINE} alt="Black and white photo of the New York City skyline" width="1980" height="1200" />
+  )}
+
+  <section class="intro">
+    <Headshot />
+    <div>
+      <h1>{SITE.name}</h1>
+      <p class="lede">{SITE.title} at {SITE.employer}, {SITE.location}</p>
+    </div>
+  </section>
+
+  <p>
+    I build AI systems that enterprise teams actually use. At SEI I work directly with clients in
+    financial services and government to find the work AI can take off their plate, then build it:
+    agentic workflows, MCP servers, and retrieval pipelines that sit on top of the Azure and
+    Salesforce systems they already run. Before SEI I was a senior technology consultant at EY,
+    leading cloud and data modernization programs in regulated industries. That is about five years
+    of turning messy requirements into shipped software.
+  </p>
+
+  <ul class="links plain">
+    <li><a href={SITE.linkedin} rel="me">LinkedIn</a></li>
+    <li><a href={SITE.github} rel="me">GitHub</a></li>
+    <li><a href={`mailto:${SITE.email}`}>Email</a></li>
+    <li><a href={hasResume ? RESUME_PDF : '/resume/'}>Resume</a></li>
+  </ul>
+
+  <hr />
+
+  <h2>What I work on</h2>
+  <ul>
+    <li><strong>AI engineering:</strong> agentic workflows, MCP servers, RAG pipelines, prompt and context engineering, local LLM inference.</li>
+    <li><strong>Cloud and data:</strong> moving on-prem data to Azure with Data Factory, Web Apps, and Entra ID SSO.</li>
+    <li><strong>Enterprise platforms:</strong> Salesforce Service Cloud, including AI case routing and automation.</li>
+    <li><strong>Delivery:</strong> client-facing solution design and technical program management under real compliance constraints.</li>
+  </ul>
+  <p><a href="/work/">See selected work</a></p>
+</Base>
+
+<style>
+  .skyline {
+    display: block;
+    width: 100%;
+    aspect-ratio: 33 / 10;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    filter: grayscale(1);
+  }
+  .intro { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .intro .lede { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.25rem; }
+  @media (max-width: 520px) {
+    .intro { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+</style>

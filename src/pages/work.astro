@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Client work is described generically on purpose: no client names, internal tools, or client data.
+const projects = [
+  {
+    title: 'AI case routing on Salesforce Service Cloud',
+    context: 'Financial services client',
+    problem:
+      'Support cases landed in shared queues and were triaged by hand, so urgent requests waited behind routine ones and agents spent time sorting instead of solving.',
+    built:
+      'An AI classification and routing layer inside Service Cloud that reads incoming cases, assigns category and priority, and sends them to the right team, with automation for common follow-ups and dashboards for the KPIs leadership tracked.',
+    outcome:
+      'Cases reached the right team on first assignment more often, and managers could see queue health and response times without building reports by hand.',
+    tags: ['Salesforce Service Cloud', 'AI classification', 'Automation', 'KPIs'],
+  },
+  {
+    title: 'On-prem to Azure data modernization',
+    context: 'Government contractor',
+    problem:
+      'Reporting depended on on-prem databases and manual extracts, which made data slow to reach the people who needed it and hard to secure consistently.',
+    built:
+      'Azure Data Factory pipelines to move and schedule the data, Azure Web Apps for the internal reporting front end, and Entra ID single sign-on so access followed the client\'s existing identity rules.',
+    outcome:
+      'Data refreshed on a schedule instead of on request, and access control moved to one place that the client\'s security team already managed.',
+    tags: ['Azure Data Factory', 'Azure Web Apps', 'Entra ID SSO', 'SQL'],
+  },
+  {
+    title: 'Agentic workflows with MCP and RAG',
+    context: 'Enterprise client teams',
+    problem:
+      'Teams had answers spread across documents and systems, and generic chat tools could not reach that context or take action on it.',
+    built:
+      'Retrieval pipelines (chunking, embeddings, retrieval tuned to the client\'s documents) and MCP servers that expose internal systems as tools, so an agent can look things up and complete multi-step tasks with the right context.',
+    outcome:
+      'Repetitive lookup and drafting work moved to an assistant that cites its sources, and new tools can be added as MCP servers without rebuilding the agent.',
+    tags: ['MCP', 'RAG', 'Claude Code', 'Python', 'TypeScript'],
+  },
+  {
+    title: 'Self-hosted home lab',
+    context: 'Personal project',
+    problem:
+      'I wanted to own more of my own data and services instead of renting everything through subscriptions, and to have a place to test AI tools locally.',
+    built:
+      'A Raspberry Pi server on Linux, reachable from anywhere over Tailscale, running self-hosted services and local LLM inference with Ollama and MLX.',
+    outcome:
+      'A private, always-on sandbox for trying new tools before I use them with clients. The story behind it is on the blog.',
+    link: { href: '/blog/my-home-lab-journey/', label: 'Read: My Home Lab Journey' },
+    tags: ['Raspberry Pi', 'Linux', 'Tailscale', 'Ollama', 'MLX'],
+  },
+];
+---
+<Base title="Work" description="Selected projects by Alex Nieves: AI engineering, cloud data, and enterprise platforms.">
+  <h1>Work</h1>
+  <p class="lede">Selected projects. Client work is described without names or data.</p>
+
+  {projects.map((p) => (
+    <article class="card">
+      <h3>{p.title}</h3>
+      <p class="muted context">{p.context}</p>
+      <dl class="pow">
+        <dt>Problem</dt>
+        <dd>{p.problem}</dd>
+        <dt>What I built</dt>
+        <dd>{p.built}</dd>
+        <dt>Outcome</dt>
+        <dd>{p.outcome}</dd>
+      </dl>
+      {p.link && <p><a href={p.link.href}>{p.link.label}</a></p>}
+      <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+    </article>
+  ))}
+</Base>
+
+<style>
+  .context { margin: -0.25rem 0 0; font-size: 0.92rem; }
+</style>
