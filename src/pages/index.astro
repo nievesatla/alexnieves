@@ -8,7 +8,7 @@ const hasResume = publicFileExists(RESUME_PDF);
 ---
 <Base>
   {hasSkyline && (
-    <img class="skyline" src={SKYLINE} alt="Black and white photo of the New York City skyline" width="1980" height="1200" />
+    <img class="skyline" src={SKYLINE} alt="Black and white photo of the New York City skyline" width="1600" height="970" />
   )}
 
   <section class="intro">
@@ -55,7 +55,7 @@ const hasResume = publicFileExists(RESUME_PDF);
     object-fit: cover;
     border-radius: 10px;
     margin-bottom: 2rem;
-    filter: grayscale(1);
+    object-position: center 40%;
   }
   .intro { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
   .intro .lede { margin: 0; }
