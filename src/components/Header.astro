@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE, RESUME_PDF, publicFileExists } from '../site';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About' },
+  { href: '/work/', label: 'Work' },
+  ...(posts.length > 0 ? [{ href: '/blog/', label: 'Blog' }] : []),
+];
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
+const resumeHref = publicFileExists(RESUME_PDF) ? RESUME_PDF : '/resume/';
+---
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/">{SITE.name}</a>
+    <nav aria-label="Main">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <a class="resume" href={resumeHref} aria-current={isCurrent('/resume/') ? 'page' : undefined}>Resume</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { background: #070a0f; color: #fff; }
+  .bar {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+  }
+  .brand {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.35rem; }
+  nav a {
+    color: #bcc8de;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: #fff; }
+  nav a[aria-current='page'] { color: #fff; border-bottom-color: var(--red); }
+  nav a.resume {
+    color: #fff;
+    background: var(--red);
+    padding: 0.4rem 0.9rem;
+    border-bottom: 0;
+  }
+  nav a.resume:hover { background: #fff; color: #16253a; }
+</style>

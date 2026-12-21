@@ -1,0 +1,36 @@
+---
+import { SITE } from '../site';
+import Icons from './Icons.astro';
+const year = new Date().getFullYear();
+const links = [
+  { href: SITE.linkedin, label: 'LinkedIn', icon: 'linkedin', rel: 'me' },
+  { href: SITE.github, label: 'GitHub', icon: 'github', rel: 'me' },
+  { href: `mailto:${SITE.email}`, label: 'Email', icon: 'email' },
+] as const;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="social plain">
+      {links.map((l) => (
+        <li><a href={l.href} rel={'rel' in l ? l.rel : undefined} aria-label={l.label} title={l.label}><Icons name={l.icon} size={18} /></a></li>
+      ))}
+    </ul>
+    <p class="small">© {year} {SITE.fullName}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy-mid); color: #eeeff4; padding: 2rem 0 2.25rem; text-align: center; }
+  .social { display: flex; justify-content: center; gap: 0.7rem; margin-bottom: 0.9rem; }
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: #eeeff4;
+    color: #16253a;
+  }
+  .social a:hover { background: var(--red); color: #fff; }
+  .small { margin: 0; font-size: 0.85rem; color: #bcc8de; letter-spacing: 0.04em; }
+</style>
