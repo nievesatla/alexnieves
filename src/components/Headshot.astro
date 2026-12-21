@@ -11,13 +11,19 @@ const hasPhoto = publicFileExists(HEADSHOT);
 )}
 
 <style>
-  .headshot { border-radius: 50%; object-fit: cover; flex: none; }
+  .headshot {
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+    border: 6px solid var(--bg);
+    box-shadow: 0 6px 20px rgba(22, 37, 58, 0.25);
+  }
   .placeholder {
     display: grid;
     place-items: center;
-    background: var(--rule);
-    color: var(--muted);
-    font-family: Georgia, serif;
+    background: var(--periwinkle);
+    color: var(--navy);
     font-size: 2.5rem;
+    letter-spacing: 0.1em;
   }
 </style>
