@@ -19,6 +19,13 @@ export function publicFileExists(rel: string): boolean {
   return fs.existsSync(path.join(process.cwd(), 'public', rel));
 }
 
+/** Site base path ('' at a domain root, '/alexnieves' on github.io). */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+/** Prefix a root-relative path ('/about/') with the base path. */
+export const url = (p: string) => BASE + p;
+/** Drop the base path from a pathname so pages can compare against '/about/' etc. */
+export const stripBase = (p: string) => (BASE && p.startsWith(BASE) ? p.slice(BASE.length) || '/' : p);
+
 export const HEADSHOT = '/images/headshot.jpg';
 export const SKYLINE = '/images/nyc-skyline.jpg';
 export const RESUME_PDF = '/Alex-Nieves-Resume.pdf';

@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, RESUME_PDF, publicFileExists } from '../site';
+import { SITE, RESUME_PDF, publicFileExists, url } from '../site';
 const hasResume = publicFileExists(RESUME_PDF);
 ---
 <Base title="Resume" description="Resume of Alex Nieves, forward-deployed AI engineer.">
   <h1>Resume</h1>
   {hasResume
-    ? <p class="lede"><a href={RESUME_PDF}>Download the PDF</a></p>
+    ? <p class="lede"><a href={url(RESUME_PDF)}>Download the PDF</a></p>
     : <p class="lede">A summary is below. For a PDF copy, <a href={`mailto:${SITE.email}`}>email me</a>.</p>}
 
   <div class="prose">
