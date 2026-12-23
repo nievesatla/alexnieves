@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { url } from '../../site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -18,5 +19,5 @@ const date = post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', mo
     <Content />
   </article>
   <hr />
-  <p><a href="/blog/">All posts</a></p>
+  <p><a href={url('/blog/')}>All posts</a></p>
 </Base>

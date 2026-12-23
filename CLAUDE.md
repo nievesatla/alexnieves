@@ -5,7 +5,7 @@ Personal site for Alexander (Alex) Nieves. Replaces the old Wix site at alexande
 ## Stack and hosting
 - Astro, static output, Markdown content collections for the blog
 - Hosted on GitHub Pages, deployed by a GitHub Actions workflow on push to `main`
-- Custom domain: alexnieves.com (apex) with www redirecting to it; `public/CNAME` holds the domain
+- For now served at https://nievesatla.github.io/alexnieves/ (`site` and `base` in `astro.config.mjs`; build links with `url()` from `src/site.ts`). When the alexnieves.com domain is bought: set `site` to it, remove `base`, and add `public/CNAME`
 - No backend. No contact form; use a mailto link and LinkedIn
 
 ## Workflow rules

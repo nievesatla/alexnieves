@@ -1,6 +1,6 @@
 # alexnieves
 
-Source for [alexnieves.com](https://alexnieves.com). Astro static site, deployed to GitHub Pages on push to `main`.
+Source for Alex Nieves's personal site, live at https://nievesatla.github.io/alexnieves/ until the alexnieves.com domain is set up. Astro static site, deployed to GitHub Pages on push to `main`.
 
 ## Develop
 

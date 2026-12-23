@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../site';
 ---
 <Base title="About" description="Background, education, and interests of Alex Nieves.">
   <h1>About</h1>
@@ -40,7 +41,7 @@ import Base from '../layouts/Base.astro';
       <li><strong>Music.</strong> I play saxophone and guitar.</li>
       <li><strong>Film photography.</strong> Shooting film makes every frame a deliberate choice, which is most of the appeal.</li>
       <li><strong>Hiking.</strong> Any excuse to get out of the city for a day.</li>
-      <li><strong>Home lab.</strong> A Raspberry Pi running self-hosted services over Tailscale, plus local LLM experiments. I wrote about why in <a href="/blog/my-home-lab-journey/">My Home Lab Journey</a>.</li>
+      <li><strong>Home lab.</strong> A Raspberry Pi running self-hosted services over Tailscale, plus local LLM experiments. I wrote about why in <a href={url('/blog/my-home-lab-journey/')}>My Home Lab Journey</a>.</li>
       <li><strong>Puerto Rican roots.</strong> Family, food, and culture that shape how I show up everywhere else.</li>
     </ul>
   </div>

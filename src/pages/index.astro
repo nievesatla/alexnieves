@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Headshot from '../components/Headshot.astro';
-import { SITE, SKYLINE, RESUME_PDF, publicFileExists } from '../site';
+import { SITE, SKYLINE, RESUME_PDF, publicFileExists, url } from '../site';
 
 const hasSkyline = publicFileExists(SKYLINE);
 const hasResume = publicFileExists(RESUME_PDF);
@@ -16,7 +16,7 @@ const focus = [
 <Base>
   <section slot="hero" class:list={['hero', { 'has-skyline': hasSkyline }]}>
     {hasSkyline && (
-      <img class="skyline" src={SKYLINE} alt="Black and white photo of the New York City skyline" width="1600" height="970" />
+      <img class="skyline" src={url(SKYLINE)} alt="Black and white photo of the New York City skyline" width="1600" height="970" />
     )}
     <div class="hero-text">
       <h1 class="name">{SITE.name}</h1>
@@ -37,7 +37,7 @@ const focus = [
   </p>
 
   <ul class="links plain">
-    <li><a class="button" href={hasResume ? RESUME_PDF : '/resume/'}>{hasResume ? 'Download my resume' : 'Resume'}</a></li>
+    <li><a class="button" href={url(hasResume ? RESUME_PDF : '/resume/')}>{hasResume ? 'Download my resume' : 'Resume'}</a></li>
     <li><a class="button ghost" href={`mailto:${SITE.email}`}>Email</a></li>
     <li><a class="button ghost" href={SITE.linkedin} rel="me">LinkedIn</a></li>
     <li><a class="button ghost" href={SITE.github} rel="me">GitHub</a></li>
@@ -53,7 +53,7 @@ const focus = [
         </li>
       ))}
     </ul>
-    <p class="more"><a href="/work/">See selected work</a></p>
+    <p class="more"><a href={url('/work/')}>See selected work</a></p>
   </section>
 </Base>
 

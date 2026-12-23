@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { SITE, RESUME_PDF, publicFileExists } from '../site';
+import { SITE, RESUME_PDF, publicFileExists, url, stripBase } from '../site';
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const nav = [
@@ -9,18 +9,18 @@ const nav = [
   { href: '/work/', label: 'Work' },
   ...(posts.length > 0 ? [{ href: '/blog/', label: 'Blog' }] : []),
 ];
-const current = Astro.url.pathname.replace(/\/?$/, '/');
+const current = stripBase(Astro.url.pathname).replace(/\/?$/, '/');
 const isCurrent = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
 const resumeHref = publicFileExists(RESUME_PDF) ? RESUME_PDF : '/resume/';
 ---
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="/">{SITE.name}</a>
+    <a class="brand" href={url('/')}>{SITE.name}</a>
     <nav aria-label="Main">
       {nav.map((item) => (
-        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+        <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
       ))}
-      <a class="resume" href={resumeHref} aria-current={isCurrent('/resume/') ? 'page' : undefined}>Resume</a>
+      <a class="resume" href={url(resumeHref)} aria-current={isCurrent('/resume/') ? 'page' : undefined}>Resume</a>
     </nav>
   </div>
 </header>

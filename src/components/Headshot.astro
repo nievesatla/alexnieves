@@ -1,11 +1,11 @@
 ---
-import { HEADSHOT, SITE, publicFileExists } from '../site';
+import { HEADSHOT, SITE, publicFileExists, url } from '../site';
 interface Props { size?: number }
 const { size = 160 } = Astro.props;
 const hasPhoto = publicFileExists(HEADSHOT);
 ---
 {hasPhoto ? (
-  <img class="headshot" src={HEADSHOT} alt={`Portrait of ${SITE.name}`} width={size} height={size} style={`width:${size}px;height:${size}px`} />
+  <img class="headshot" src={url(HEADSHOT)} alt={`Portrait of ${SITE.name}`} width={size} height={size} style={`width:${size}px;height:${size}px`} />
 ) : (
   <div class="headshot placeholder" role="img" aria-label="Headshot placeholder" style={`width:${size}px;height:${size}px`}>AN</div>
 )}

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '../site';
 
 // Client work is described generically on purpose: no client names, internal tools, or client data.
 const projects = [
@@ -66,7 +67,7 @@ const projects = [
         <dt>Outcome</dt>
         <dd>{p.outcome}</dd>
       </dl>
-      {p.link && <p><a href={p.link.href}>{p.link.label}</a></p>}
+      {p.link && <p><a href={url(p.link.href)}>{p.link.label}</a></p>}
       <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
     </article>
   ))}
