@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+
+// One entry per public repository on github.com/nievesatla, written from each repo's code and README.
+// Forks are listed only when they carry my own changes.
+const repos = [
+  {
+    name: 'alexnieves',
+    title: 'This website',
+    href: 'https://github.com/nievesatla/alexnieves',
+    meta: '2026 · Original',
+    what:
+      'My personal site: who I am, the work I do, a blog, and this list of projects. It replaces an old Wix site I no longer used.',
+    how:
+      'Astro builds every page to static HTML at deploy time, with blog posts written as Markdown in a content collection. A GitHub Actions workflow builds the site on each merge to main and publishes it to GitHub Pages. Every change goes through a pull request that I review from my phone.',
+    tech: ['Astro', 'TypeScript', 'Markdown', 'CSS', 'GitHub Actions', 'GitHub Pages'],
+  },
+  {
+    name: 'linkedInPoster',
+    title: 'LinkedIn post manager',
+    href: 'https://github.com/nievesatla/linkedInPoster',
+    meta: '2026 · Original',
+    what:
+      'A small web app that turns recent business news into a draft LinkedIn post in my voice, lets me edit it, and publishes it to my profile.',
+    how:
+      'It reads high-strength signals from the last 14 days out of a separate SQLite database I run, read-only, and caches them for four hours. For a chosen signal it calls Claude through the Claude Code CLI in headless mode, with my own writing brief as the prompt. Publishing uses LinkedIn OAuth 2.0 and the UGC Posts API, and every draft and post is stored with its status. It runs on my Raspberry Pi as a systemd service. An auto-post scheduler is planned; the toggle exists but nothing runs it yet.',
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Prisma', 'SQLite', 'LinkedIn API', 'OAuth 2.0', 'Claude'],
+  },
+  {
+    name: 'skills',
+    title: 'Claude skills library',
+    href: 'https://github.com/nievesatla/skills',
+    meta: '2026 · Original',
+    what:
+      'My personal library of 22 Claude skills for everyday work: writing and editing in my voice, LinkedIn hooks, deck outlines, client prep briefs, fact checking, decision making, research synthesis and more.',
+    how:
+      'Each skill is a self-contained folder with a SKILL.md: YAML frontmatter whose description tells Claude when to load it, then the instructions, plus optional reference files loaded only when needed. Skills install into Claude Code by copying or symlinking the folder, or into the Claude apps by uploading it as a zip. An AGENTS.md documents the format and how the skills depend on each other. The writing skill adapts two MIT-licensed projects, credited in the repo.',
+    tech: ['Claude Code', 'Agent Skills', 'Prompt engineering', 'Markdown', 'YAML'],
+  },
+  {
+    name: 'mangapark',
+    title: 'Manga downloader (fork, updated)',
+    href: 'https://github.com/nievesatla/mangapark',
+    meta: '2025 · Fork with my changes',
+    what:
+      'A command-line script that downloads manga chapters and converts them to PDF. The original script from 2016 no longer worked, so I rewrote much of it to run against the current site.',
+    how:
+      'The site now renders its pages with JavaScript, so the script drives headless Chrome through Selenium to load each chapter, then parses the page with BeautifulSoup to find the images. It downloads them with browser-like headers, keeps raw images and finished PDFs in separate folders, builds the PDF with img2pdf, and zips the results for sharing. A separate branch starts a Flask web front end, which is still unfinished.',
+    tech: ['Python', 'Selenium', 'BeautifulSoup', 'img2pdf', 'Pillow', 'argparse', 'Flask'],
+  },
+  {
+    name: 'MBA611-AdvancedDataAnalysis',
+    title: 'COVID resilience scores for insurance decisions',
+    href: 'https://github.com/nievesatla/MBA611-AdvancedDataAnalysis',
+    meta: '2021 · MBA coursework',
+    what:
+      'My final project for an advanced data analysis course in the Manhattan College MBA. Acting as a consultant for a supply chain client, I tested whether Bloomberg\'s COVID Resilience Ranking could guide which countries to keep operations in, and recommended a cutoff rank.',
+    how:
+      'In R, I loaded Bloomberg\'s ranking data and tried to rebuild its scores, first with a linear regression to estimate each indicator\'s weight and then with the UN max-min normalization Bloomberg describes. I reweighted the indicators toward what matters for insurance claims, such as vaccine coverage and fatality rates over forecast GDP, recalculated the index, and set an acceptance threshold. The write-up is an R Markdown website built with bookdown, plus a PDF paper. The repo also holds a first-week exercise on Bayesian reasoning.',
+    tech: ['R', 'R Markdown', 'bookdown', 'tidyverse', 'ggplot2', 'readxl', 'rethinking', 'Stan'],
+  },
+  {
+    name: 'testSite',
+    title: 'WRCM college radio website',
+    href: 'https://github.com/nievesatla/testSite',
+    meta: '2019 to 2020 · Original',
+    what:
+      'A website for WRCM, Manhattan College\'s radio station, with a live stream player, featured events, DJ bio pages and the weekly show schedule.',
+    how:
+      'Hand-written HTML and CSS on a Bootstrap 3 grid, with jQuery for the mobile menu and smooth scrolling. The stream plays in the browser through an HTML5 audio element, and the schedule is a plain HTML table.',
+    tech: ['HTML', 'CSS', 'Bootstrap 3', 'jQuery', 'HTML5 audio', 'Font Awesome'],
+  },
+];
+---
+<Base title="Projects" description="Public code projects by Alex Nieves: what each one does, how it works, and the core technologies.">
+  <h1>Projects</h1>
+  <p class="lede">
+    My public repositories on <a href={SITE.github}>GitHub</a>: what each one does, how it works, and what it is built with.
+  </p>
+
+  {repos.map((r) => (
+    <article class="card">
+      <h3><a class="repo-link" href={r.href}>{r.title}</a></h3>
+      <p class="muted meta"><code>{r.name}</code> · {r.meta}</p>
+      <dl class="pow">
+        <dt>What it does</dt>
+        <dd>{r.what}</dd>
+        <dt>How it works</dt>
+        <dd>{r.how}</dd>
+        <dt>Core tech</dt>
+        <dd><ul class="tags">{r.tech.map((t) => <li>{t}</li>)}</ul></dd>
+      </dl>
+    </article>
+  ))}
+</Base>
+
+<style>
+  .meta { margin: -0.25rem 0 0; font-size: 0.92rem; }
+  .meta code { font-size: 0.88rem; }
+  .repo-link { color: inherit; text-decoration: none; }
+  .repo-link:hover { color: var(--red); text-decoration: underline; }
+  .tags { margin-top: 0.35rem; }
+</style>
