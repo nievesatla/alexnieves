@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Headshot from '../components/Headshot.astro';
+import MenuIcon from '../components/MenuIcon.astro';
 import { SITE, SKYLINE, RESUME_PDF, publicFileExists, url } from '../site';
 
 const hasSkyline = publicFileExists(SKYLINE);
@@ -36,7 +37,10 @@ const focus = [
     of turning messy requirements into shipped software.
   </p>
 
-  <ul class="links plain">
+  <button class="links-toggle button ghost" type="button" data-menu-toggle aria-controls="home-links" aria-expanded="false">
+    <MenuIcon /> Links and resume
+  </button>
+  <ul id="home-links" class="links plain" data-open="false">
     <li><a class="button" href={url(hasResume ? RESUME_PDF : '/resume/')}>{hasResume ? 'Download my resume' : 'Resume'}</a></li>
     <li><a class="button ghost" href={`mailto:${SITE.email}`}>Email</a></li>
     <li><a class="button ghost" href={SITE.linkedin} rel="me">LinkedIn</a></li>
@@ -117,6 +121,31 @@ const focus = [
   :global(main:has(.focus)) { padding-top: 7rem; padding-bottom: 0; }
 
   .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.75rem 0 3rem; }
+  .links-toggle { display: none; }
+
+  /* Phones: the link buttons fold behind one toggle and open as a full-width list */
+  @media (max-width: 760px) {
+    :global(.js) .links-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.5rem 0 0;
+      min-height: 44px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 0;
+    }
+    .links { flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+    .links a.button { display: block; text-align: center; padding: 0.8rem 1rem; }
+    :global(.js) .links[data-open='false'] { display: none; }
+    :global(.js) .links[data-open='true'] { margin-bottom: 3rem; }
+    :global(.js) .links-toggle[aria-expanded='false'] { margin-bottom: 3rem; }
+  }
+
 
   /* Skills mosaic from the Wix site, reused for the focus areas */
   .focus { margin-top: 1rem; }
