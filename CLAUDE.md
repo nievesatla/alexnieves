@@ -12,6 +12,7 @@ Personal site for Alexander (Alex) Nieves. Replaces the old Wix site at alexande
 - All changes go through a branch and a pull request. Never push directly to `main`; Alex approves PRs from his phone
 - Keep each PR small and describe the visible change in one line in the PR title
 - Run `npm run build` before opening a PR; it must pass
+- No author or attribution notes in commits, merge commits or PR descriptions: no Co-Authored-By lines, no "Generated with Claude Code" footer
 
 ## Content rules
 - No phone number anywhere, including the resume PDF
