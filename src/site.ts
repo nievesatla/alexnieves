@@ -27,5 +27,7 @@ export const url = (p: string) => BASE + p;
 export const stripBase = (p: string) => (BASE && p.startsWith(BASE) ? p.slice(BASE.length) || '/' : p);
 
 export const HEADSHOT = '/images/headshot.jpg';
-export const SKYLINE = '/images/nyc-skyline.jpg';
+/** Home page header photo: Alex's film shot of the Manhattan skyline from Queens. */
+export const SKYLINE = '/images/queens-skyline-1400.jpg';
+export const SKYLINE_WEBP = [800, 1400, 2000].map((w) => `/images/queens-skyline-${w}.webp ${w}w`);
 export const RESUME_PDF = '/Alex-Nieves-Resume.pdf';
