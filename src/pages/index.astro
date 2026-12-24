@@ -38,18 +38,19 @@ const focus = [
 
   <h2>About me</h2>
   <p>
-    I build AI systems that enterprise teams actually use, for clients in banking and capital
-    markets (BCM), insurance, aviation, airports, and supply chain. Today I am at SEI, which also
-    works with smaller clients in construction. I sit with each client's team, find the work AI can
+    I build AI systems that enterprise teams actually use. Over the years that has meant clients in
+    banking and capital markets (BCM), insurance, aviation, airports, and supply chain. Today I am at
+    SEI, which also works with smaller clients in construction. I sit with each client's team, find the work AI can
     take off their plate, and build it on top of the systems they already run. Before SEI I was a
     senior technology consultant at EY, leading cloud and data modernization programs. That is about
     five years of turning messy requirements into shipped software.
   </p>
 
-  <h3 class="industries-heading">Industries I work in</h3>
+  <h3 class="industries-heading">Industries I've worked in</h3>
   <ul class="tags industries">
     {industries.map((i) => <li>{i}</li>)}
   </ul>
+  <p class="industries-note">I thrive on stepping into new industries and applying what I have learned in the others, so this list keeps growing.</p>
 
   <button class="links-toggle button ghost" type="button" data-menu-toggle aria-controls="home-links" aria-expanded="false">
     <MenuIcon /> Links and resume
@@ -137,6 +138,7 @@ const focus = [
   .industries-heading { margin: 1.5rem 0 0; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; }
   .industries { margin-top: 0.6rem; }
   .industries li { font-size: 0.85rem; }
+  .industries-note { margin: 0.75rem 0 0; }
   .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.75rem 0 3rem; }
   .links-toggle { display: none; }
 
