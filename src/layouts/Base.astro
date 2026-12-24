@@ -16,6 +16,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -35,5 +36,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </div>
     </main>
     <Footer />
+    <script>
+      // Menu buttons: [data-menu-toggle] opens the element named by aria-controls.
+      // Escape or picking a link closes it; Escape returns focus to the button.
+      const toggles = document.querySelectorAll<HTMLButtonElement>('[data-menu-toggle]');
+      const setOpen = (btn: HTMLButtonElement, open: boolean) => {
+        const target = document.getElementById(btn.getAttribute('aria-controls') || '');
+        if (!target) return;
+        btn.setAttribute('aria-expanded', String(open));
+        target.dataset.open = String(open);
+      };
+      toggles.forEach((btn) => {
+        const target = document.getElementById(btn.getAttribute('aria-controls') || '');
+        btn.addEventListener('click', () => setOpen(btn, btn.getAttribute('aria-expanded') !== 'true'));
+        target?.addEventListener('click', (e) => {
+          if ((e.target as HTMLElement).closest('a')) setOpen(btn, false);
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        toggles.forEach((btn) => {
+          if (btn.getAttribute('aria-expanded') === 'true') {
+            setOpen(btn, false);
+            btn.focus();
+          }
+        });
+      });
+    </script>
   </body>
 </html>

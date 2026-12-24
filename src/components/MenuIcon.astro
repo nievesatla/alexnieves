@@ -1,0 +1,23 @@
+---
+// Three-bar menu icon that turns into an X when its button has aria-expanded="true".
+---
+<span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+
+<style>
+  .menu-icon { position: relative; display: inline-block; width: 20px; height: 14px; }
+  .menu-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease;
+  }
+  .menu-icon span:nth-child(1) { top: 0; }
+  .menu-icon span:nth-child(2) { top: 6px; }
+  .menu-icon span:nth-child(3) { top: 12px; }
+  :global([aria-expanded='true']) > .menu-icon span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+  :global([aria-expanded='true']) > .menu-icon span:nth-child(2) { opacity: 0; }
+  :global([aria-expanded='true']) > .menu-icon span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+  @media (prefers-reduced-motion: reduce) { .menu-icon span { transition: none; } }
+</style>
