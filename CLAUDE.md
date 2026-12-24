@@ -16,7 +16,7 @@ Personal site for Alexander (Alex) Nieves. Replaces the old Wix site at alexande
 
 ## Content rules
 - No phone number anywhere, including the resume PDF
-- No client names, internal SEI tools, or client data. Describe client work generically ("a government contractor", "a financial services client")
+- No client names, internal SEI tools, or client data. Name the client's industry instead of a generic label: banking and capital markets (BCM), insurance, aviation, airports, supply chain, construction. Don't say "government contractor" or "financial services"
 - Lead with the point, then detail. No em dashes. Never use the phrase "bottom line"
 - Keep copy plain and specific; no buzzword stacking
 
@@ -40,7 +40,7 @@ Personal site for Alexander (Alex) Nieves. Replaces the old Wix site at alexande
 - Cloud and data: Azure (Web Apps, Data Factory, Entra ID SSO), data modernization from on-prem to cloud, SQLite, SQL
 - Enterprise platforms: Salesforce Service Cloud (AI case routing, automation, KPIs)
 - Engineering: Python, JavaScript/TypeScript, React, Node, REST API integration, OAuth 2.0
-- Delivery: technical program management in regulated industries (financial services, government), client-facing solution design, Agile/Scrum
+- Delivery: technical program management for BCM, insurance, aviation, airport, supply chain and construction clients; client-facing solution design; Agile/Scrum
 - Self-hosted infrastructure: Raspberry Pi, Linux, Tailscale
 
 ## Design
