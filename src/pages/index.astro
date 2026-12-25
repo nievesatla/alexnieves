@@ -27,13 +27,13 @@ const focus = [
   <section slot="hero" class:list={['hero', { 'has-skyline': hasSkyline }]}>
     {hasSkyline && (
       <picture>
-        <source type="image/webp" srcset={SKYLINE_WEBP.map((s) => url(s)).join(', ')} sizes="(max-width: 560px) 540px, 100vw" />
+        <source type="image/webp" srcset={SKYLINE_WEBP.map((s) => url(s)).join(', ')} sizes="(max-width: 560px) 760px, 100vw" />
         <img
           class="skyline"
           src={url(SKYLINE)}
           alt="Film photo looking down a wide avenue in Queens toward the Manhattan skyline under summer clouds"
           width="1400"
-          height="928"
+          height="619"
           fetchpriority="high"
           decoding="async"
         />
