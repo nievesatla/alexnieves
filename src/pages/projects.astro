@@ -17,6 +17,18 @@ const repos = [
     tech: ['Astro', 'TypeScript', 'Markdown', 'CSS', 'GitHub Actions', 'GitHub Pages'],
   },
   {
+    name: 'familyTree',
+    title: 'Family tree app',
+    href: 'https://github.com/nievesatla/familyTree',
+    live: 'https://nievesatla.github.io/familyTree/',
+    meta: '2026 · Original',
+    what:
+      'A web app for building a family tree together. Each relative signs in, starts in their own tree as "you", and adds the people around them. When two relatives have both built their side, they link their trees at the person they share, and the connected trees become one family. I built it for iPhone and iPad first and shared it with my family to fill in.',
+    how:
+      'React and TypeScript, built with Vite and hosted on GitHub Pages, with Firebase for Google and Apple sign-in, the database (Firestore) and photos (Storage). Firestore security rules enforce tree membership and roles, and are tested in the Firebase emulator. A separate, tested module works out how everyone is related and who each person can see: blood relatives up to third cousins within three generations either way, plus in-laws, who get their own card style and a double line to their spouse. The tree is an SVG you drag and pinch to zoom, and it exports to PNG or SVG through the phone\'s share sheet. People are linked with type-to-search, and the place field only accepts real places looked up from OpenStreetMap. I built it with Claude Code, and GitHub Actions runs the tests and deploys on each merge.',
+    tech: ['React 19', 'TypeScript', 'Vite', 'Firebase Auth', 'Firestore', 'Firebase Storage', 'SVG', 'OpenStreetMap', 'Vitest', 'GitHub Actions', 'Claude Code'],
+  },
+  {
     name: 'linkedInPoster',
     title: 'LinkedIn post manager',
     href: 'https://github.com/nievesatla/linkedInPoster',
@@ -82,7 +94,7 @@ const repos = [
   {repos.map((r) => (
     <article class="card">
       <h3><a class="repo-link" href={r.href}>{r.title}</a></h3>
-      <p class="muted meta"><code>{r.name}</code> · {r.meta}</p>
+      <p class="muted meta"><code>{r.name}</code> · {r.meta}{r.live && <> · <a href={r.live}>Open the live app</a></>}</p>
       <dl class="pow">
         <dt>What it does</dt>
         <dd>{r.what}</dd>
