@@ -15,6 +15,7 @@ npm run build   # must pass before opening a PR
 - Blog posts: `src/content/blog/*.md` (frontmatter: `title`, `description`, `pubDate`, optional `draft: true`). The Blog nav link appears only when at least one non-draft post exists.
 - Work projects: the `projects` array in `src/pages/work.astro`.
 - Profile links and title: `src/site.ts`.
+- LinkedIn posts carousel on the home page: `src/data/linkedin-posts.json`. Format, rules and a hand-off message for automation are in `docs/linkedin-posts.md`. Check it with `npm run check:linkedin`.
 
 ## Assets in `public/`
 

@@ -31,3 +31,6 @@ export const HEADSHOT = '/images/headshot.jpg';
 export const SKYLINE = '/images/queens-skyline-1800.jpg';
 export const SKYLINE_WEBP = [1200, 1800, 2576].map((w) => `/images/queens-skyline-${w}.webp ${w}w`);
 export const RESUME_PDF = '/Alex-Nieves-Resume.pdf';
+
+/** How many LinkedIn posts the home page carousel shows (newest first). Data: src/data/linkedin-posts.json */
+export const LINKEDIN_POSTS_SHOWN = 6;

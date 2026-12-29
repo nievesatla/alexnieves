@@ -1,0 +1,146 @@
+---
+// Home page carousel of Alex's latest LinkedIn posts.
+// Data: src/data/linkedin-posts.json (format in docs/linkedin-posts.md).
+// Renders nothing when the file has no posts.
+import { SITE, LINKEDIN_POSTS_SHOWN, url } from '../site';
+import { readPosts, latestPosts } from '../lib/linkedin-posts.mjs';
+
+const posts = latestPosts(readPosts(), LINKEDIN_POSTS_SHOWN);
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const showDate = (d: string) => fmt.format(new Date(`${d}T00:00:00Z`));
+---
+{posts.length > 0 && (
+  <section class="linkedin" aria-labelledby="linkedin-heading" data-carousel>
+    <div class="head">
+      <h2 id="linkedin-heading">Latest on LinkedIn</h2>
+      {posts.length > 1 && (
+        <div class="nav">
+          <button type="button" class="arrow" data-prev aria-label="Previous post" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" /></svg>
+          </button>
+          <button type="button" class="arrow" data-next aria-label="Next post">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" /></svg>
+          </button>
+        </div>
+      )}
+    </div>
+    <ul class="track plain" data-track tabindex="0" aria-label="LinkedIn posts, newest first">
+      {posts.map((p) => (
+        <li class="post">
+          {p.image && (
+            <img src={url(p.image.src)} alt={p.image.alt} loading="lazy" decoding="async" />
+          )}
+          <time datetime={p.date}>{showDate(p.date)}</time>
+          <p class="text">{p.text}</p>
+          <a class="read" href={p.url}>Read on LinkedIn<span class="sr"> (post from {showDate(p.date)})</span></a>
+        </li>
+      ))}
+    </ul>
+    <p class="more"><a href={SITE.linkedin} rel="me">Follow me on LinkedIn</a></p>
+  </section>
+)}
+
+<style>
+  .linkedin { padding: 0.5rem 0 4rem; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .head h2 { margin-bottom: 1.25rem; }
+  .nav { display: none; gap: 0.5rem; margin-bottom: 1.25rem; }
+  :global(.js) .nav { display: flex; }
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px currentColor;
+    cursor: pointer;
+  }
+  .arrow:hover:not(:disabled) { background: var(--navy); color: #fff; box-shadow: none; }
+  .arrow:disabled { opacity: 0.35; cursor: default; }
+  .arrow:focus-visible, .track:focus-visible, .read:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+  .track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    margin: 0 -3px;
+    padding: 4px 3px 0.75rem;
+    scroll-padding-inline: 3px;
+    scrollbar-width: thin;
+  }
+  .post {
+    flex: 0 0 min(20rem, 86%);
+    min-width: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border-top: 4px solid var(--red);
+    padding: 1.2rem 1.3rem 1.1rem;
+    box-shadow: 0 1px 3px rgba(22, 37, 58, 0.08);
+  }
+  .post img {
+    width: calc(100% + 2.6rem);
+    max-width: none;
+    margin: -1.2rem -1.3rem 1rem;
+    aspect-ratio: 1.91 / 1;
+    object-fit: cover;
+    background: var(--tag-bg);
+  }
+  time { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .text {
+    margin: 0.5rem 0 1rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+  .post:has(img) .text { -webkit-line-clamp: 4; line-clamp: 4; }
+  .read {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+  .read:hover { text-decoration: underline; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .more { margin: 1.25rem 0 0; }
+
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+</style>
+
+<script>
+  // Previous/next buttons scroll one card at a time and switch off at the ends.
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    if (!track || !prev || !next) return;
+    const step = () => {
+      const card = track.querySelector<HTMLElement>('li');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.offsetWidth + gap : track.clientWidth;
+    };
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>
