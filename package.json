@@ -5,8 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "npm run check:linkedin && astro build",
+    "preview": "astro preview",
+    "check:linkedin": "node scripts/check-linkedin-posts.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2"
